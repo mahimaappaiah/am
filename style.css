@@ -1,5 +1,5 @@
 /* ─── DESIGN SYSTEM & TOKENS ─── */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   /* Color Palette (White & Colorful) */
@@ -39,8 +39,9 @@
   --r-lg: 16px;
   --r-full: 9999px;
   
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-title: 'Outfit', sans-serif;
+  --font-body: 'Sora', sans-serif;
+  --font-title: 'Fraunces', serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 /* ─── BASE RESET ─── */
@@ -1593,6 +1594,150 @@ h2.section-title {
   background: var(--bg-secondary);
   padding: 4px 10px;
   border-radius: var(--r-full);
+}
+
+/* ─── SERVICE CARD BUTTONS ─── */
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.svc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border-color: transparent;
+}
+
+.svc-card:nth-child(2) .svc-btn:hover { background: var(--color-purple); }
+.svc-card:nth-child(3) .svc-btn:hover { background: var(--color-success); }
+.svc-card:nth-child(4) .svc-btn:hover { background: var(--color-primary); }
+.svc-card:nth-child(5) .svc-btn:hover { background: var(--color-purple); }
+.svc-card:nth-child(6) .svc-btn:hover { background: var(--color-success); }
+
+/* ─── SERVICES DETAIL PAGE STYLING ─── */
+.details-section {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.details-sticky-side {
+  position: sticky;
+  top: 100px;
+}
+
+.details-sticky-side .svc-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+}
+
+.details-sticky-side h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.details-content-side {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.details-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.details-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.details-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.details-card h4 svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.details-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.details-list li svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--color-success);
+}
+
+.details-list li strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .details-sticky-side {
+    position: static;
+  }
 }
 
 /* ─── ENGAGEMENT MODELS ─── */

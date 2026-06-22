@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "zip": "powershell Compress-Archive -Path dist\\* -DestinationPath deploy.zip -Force",
+    "build:zip": "npm run build && npm run zip"
   },
   "dependencies": {
     "@splinetool/react-spline": "^4.1.0",

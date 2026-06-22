@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reveza Technologies — Company Presentation 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #020617;
+      --navy2:   #0d1526;
+      --navy3:   #0f1f3d;
+      --blue:    #3b82f6;
+      --blue2:   #60a5fa;
+      --indigo:  #6366f1;
+      --purple:  #818cf8;
+      --cyan:    #22d3ee;
+      --green:   #34d399;
+      --border:  rgba(255,255,255,0.08);
+      --text:    #f1f5f9;
+      --muted:   #94a3b8;
+      --card:    rgba(255,255,255,0.04);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--navy);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ── SLIDE CONTAINER ── */
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 80px;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    /* ── COMMON BG BLOBS ── */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-a { width: 500px; height: 500px; background: rgba(99,102,241,0.12); top: -100px; right: -80px; }
+    .blob-b { width: 400px; height: 400px; background: rgba(59,130,246,0.10); bottom: -100px; left: -80px; }
+    .blob-c { width: 300px; height: 300px; background: rgba(34,211,238,0.07); top: 50%; right: 10%; }
+
+    .slide-inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; }
+
+    /* ── TAGS ── */
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      background: rgba(96,165,250,0.12);
+      border: 1px solid rgba(96,165,250,0.25);
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    /* ── HEADINGS ── */
+    h1.hero { font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
+    h2.section-h { font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    h3.sub-h { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; color: var(--text); }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .desc { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 700px; }
+
+    /* ── GRID LAYOUTS ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .card-sm { padding: 20px; border-radius: 12px; }
+    .card-accent-blue { border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.06); }
+    .card-accent-purple { border-color: rgba(129,140,248,0.3); background: rgba(129,140,248,0.06); }
+    .card-accent-cyan { border-color: rgba(34,211,238,0.3); background: rgba(34,211,238,0.06); }
+    .card-accent-green { border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.06); }
+
+    /* ── ICON CHIP ── */
+    .icon-chip {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+    .ic-blue { background: rgba(59,130,246,0.18); color: var(--blue2); }
+    .ic-purple { background: rgba(129,140,248,0.18); color: var(--purple); }
+    .ic-cyan { background: rgba(34,211,238,0.18); color: var(--cyan); }
+    .ic-green { background: rgba(52,211,153,0.18); color: var(--green); }
+
+    /* ── STEP BADGE ── */
+    .step-badge {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: var(--blue2);
+      margin-bottom: 14px;
+    }
+
+    /* ── BULLET LIST ── */
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: var(--muted); line-height: 1.55;
+    }
+    .bullet-list li::before {
+      content: '✦';
+      color: var(--blue2);
+      font-size: 0.6rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ── QUOTE BOX ── */
+    .quote-box {
+      background: rgba(99,102,241,0.10);
+      border-left: 3px solid var(--indigo);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── STACK LAYER ── */
+    .stack-layer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin-bottom: 8px;
+      transition: background 0.2s;
+    }
+    .stack-layer .layer-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .stack-layer .layer-tags { display: flex; gap: 8px; }
+    .layer-tag {
+      font-size: 0.65rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 100px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── TECH BADGE ── */
+    .tech-badge {
+      display: inline-flex; align-items: center;
+      font-size: 0.72rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--card);
+      margin: 4px;
+    }
+    .tech-badge.a { border-color: rgba(59,130,246,0.4); color: var(--blue2); background: rgba(59,130,246,0.08); }
+
+    /* ── CLIENT CHIP ── */
+    .client-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 8px 18px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── KPI BOX ── */
+    .kpi-box { text-align: center; }
+    .kpi-box .kpi-num {
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .kpi-box .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── DIVIDER LINE ── */
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--indigo));
+      border-radius: 2px;
+      margin: 16px 0 24px;
+    }
+
+    /* ── PROGRESS TIMELINE ── */
+    .timeline { display: flex; align-items: center; gap: 0; margin-bottom: 40px; }
+    .timeline-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; flex: 1;
+    }
+    .timeline-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(59,130,246,0.15);
+      border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; color: var(--blue2);
+      position: relative; z-index: 1;
+    }
+    .timeline-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-align: center; }
+    .timeline-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ── ENGAGEMENT MODEL CARD ── */
+    .engage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .engage-card .engage-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue2);
+    }
+    .engage-card .engage-title { font-size: 1.1rem; font-weight: 800; }
+    .engage-card .engage-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── NAVIGATION ── */
+    .nav-bar {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 100;
+      background: rgba(13, 21, 38, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 20px;
+    }
+    .nav-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: var(--blue); border-color: var(--blue); }
+    .slide-counter { font-size: 0.8rem; color: var(--muted); font-weight: 600; min-width: 60px; text-align: center; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .dot.active { background: var(--blue2); width: 20px; border-radius: 3px; }
+
+    /* ── LOGO MARK ── */
+    .logo-mark {
+      position: fixed;
+      top: 24px;
+      left: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+    }
+    .logo-mark .lm-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 900; color: #fff;
+    }
+    .logo-mark .lm-name { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; }
+
+    /* ── SLIDE NUMBER ── */
+    .slide-num {
+      position: fixed;
+      top: 28px;
+      right: 36px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+      z-index: 100;
+    }
+
+    /* ── COVER SLIDE SPECIFICS ── */
+    .cover-headline { text-align: center; }
+    .cover-line { width: 100px; height: 2px; background: linear-gradient(90deg, transparent, var(--blue2), transparent); margin: 24px auto; }
+    .cover-sub { text-align: center; font-size: 0.9rem; color: var(--muted); }
+    .cover-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .cover-badge {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 100px;
+      border: 1px solid rgba(96,165,250,0.25);
+      color: var(--blue2);
+      background: rgba(59,130,246,0.08);
+    }
+
+    /* ── CASE CARD ── */
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .case-sector { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); display: block; margin-bottom: 8px; }
+    .case-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .case-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .outcome {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.78rem; color: var(--green);
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .outcome-tick { flex-shrink: 0; font-size: 0.9rem; }
+
+    /* ── BELIEF ITEM ── */
+    .belief {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .belief:last-child { border-bottom: none; }
+    .belief-num { font-size: 0.65rem; color: var(--blue2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .belief-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .belief-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── INDUSTRY CARD ── */
+    .ind-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .ind-num { font-size: 0.65rem; font-weight: 800; color: var(--blue2); letter-spacing: 0.1em; margin-bottom: 8px; display: block; }
+    .ind-name { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; }
+    .ind-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── CLOSING SLIDE ── */
+    .contact-row { display: flex; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
+    .contact-item {
+      flex: 1; min-width: 200px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .ci-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .ci-val { font-size: 0.9rem; font-weight: 700; color: var(--blue2); }
+
+    /* Print-friendly */
+    @media print {
+      .nav-bar, .logo-mark, .slide-num { display: none; }
+      .slide { opacity: 1 !important; transform: none !important; page-break-after: always; position: relative !important; }
+      html, body { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGO WATERMARK -->
+<div class="logo-mark">
+  <div class="lm-icon">R</div>
+  <span class="lm-name">Reveza</span>
+</div>
+<div class="slide-num" id="slide-num">1 / 15</div>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 01 — COVER -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide active" data-slide="1">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="slide-inner cover-headline">
+      <div class="tag">Company Overview · 2026</div>
+      <h1 class="hero">Enterprise Systems.<br><span class="gradient-text">Reimagined with Intelligence.</span></h1>
+      <div class="cover-line"></div>
+      <p class="cover-sub">Reveza Technologies — SAP Modernisation · Applied AI · Digital Commerce · Cloud Infrastructure</p>
+      <div class="cover-badges">
+        <span class="cover-badge">SAP Partner Ecosystem</span>
+        <span class="cover-badge">17+ Country Rollouts</span>
+        <span class="cover-badge">AI-First Architecture</span>
+        <span class="cover-badge">10+ Enterprise Clients</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 02 — THE PROBLEM -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="2">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">The Problem</div>
+      <h2 class="section-h" style="margin-bottom:12px;">Why most enterprise transformations stall</h2>
+      <div class="divider"></div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <p class="desc" style="margin-bottom:28px;">Most corporate transformation programs stall because they're treated as simple one-off software migrations. The infrastructure lands; the operating model never catches up.</p>
+          <div class="quote-box">
+            "Six quarters later, the platform is live — yet the business still moves at its traditional pace."
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card card-sm card-accent-blue">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--blue2);margin-bottom:6px;">❌ COMMON FAILURE</div>
+            <div style="font-size:0.88rem;font-weight:600;">Technology ≠ Transformation</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Platforms ship, but decision velocity stays the same.</div>
+          </div>
+          <div class="card card-sm card-accent-purple">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--purple);margin-bottom:6px;">❌ MISSED OUTCOME</div>
+            <div style="font-size:0.88rem;font-weight:600;">AI Added as an Afterthought</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Intelligence bolted on after deployment, never embedded in workflows.</div>
+          </div>
+          <div class="card card-sm card-accent-cyan">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--cyan);margin-bottom:6px;">❌ LOST VALUE</div>
+            <div style="font-size:0.88rem;font-weight:600;">Operating Model Doesn't Change</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Processes replicate the old system in a new interface.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 03 — OUR THESIS -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="3">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Our Thesis</div>
+      <h2 class="section-h" style="margin-bottom:12px;">Transformation is an operating posture — not a project</h2>
+      <div class="divider"></div>
+      <div class="grid-2">
+        <div>
+          <p class="desc" style="margin-bottom:24px;">Every engagement starts with the operating posture — how decisions are made, where real-time data flows, and what the human-to-AI handoff looks like. The technology choices follow.</p>
+          <div class="quote-box" style="margin-bottom:24px;">
+            "AI isn't a layer we bolt on after the fact; it's a core design principle from the first system conversation."
+          </div>
+          <p class="desc">That is what allows an enterprise architecture to continue compounding value long after we have completed the rollout.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+          <!-- Orbit Visual (CSS) -->
+          <div style="position:relative;width:260px;height:260px;">
+            <div style="position:absolute;inset:0;border:1px dashed rgba(99,102,241,0.25);border-radius:50%;animation:spin 20s linear infinite;"></div>
+            <div style="position:absolute;inset:30px;border:1px dashed rgba(59,130,246,0.2);border-radius:50%;animation:spin 13s linear infinite reverse;"></div>
+            <!-- Center -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--indigo));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.8rem;letter-spacing:0.05em;">REVEZA</div>
+            <!-- Orbit nodes -->
+            <div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.4);border-radius:8px;padding:4px 10px;font-size:0.65rem;font-weight:700;">SAP</div>
+            <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.4);border-radius:8px;padding:4px 10px;font-size:0.65rem;font-weight:700;">Azure</div>
+            <div style="position:absolute;top:50%;left:8px;transform:translateY(-50%);background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.35);border-radius:8px;padding:4px 10px;font-size:0.65rem;font-weight:700;">OpenAI</div>
+            <div style="position:absolute;top:50%;right:8px;transform:translateY(-50%);background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.35);border-radius:8px;padding:4px 10px;font-size:0.65rem;font-weight:700;">SFDC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 04 — CAPABILITIES OVERVIEW -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="4">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">What We Do</div>
+      <h2 class="section-h" style="margin-bottom:8px;">Two practices. One delivery model.</h2>
+      <p class="desc" style="margin-bottom:32px;">Every engagement is managed by a single accountable engineering squad — whether a multi-country ERP migration, a custom agent program, or both concurrently.</p>
+      <div class="grid-2" style="gap:28px;">
+        <div class="card card-accent-blue">
+          <div class="tag" style="margin-bottom:12px;">Practice 01</div>
+          <h3 class="sub-h" style="margin-bottom:10px;">Digital Transformation &amp; ERP</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">We modernize the operational core — finance, supply chain, manufacturing, and commerce. Composable, outcome-led architectures.</p>
+          <ul class="bullet-list">
+            <li>Core Platform Implementation &amp; ERP Rollouts</li>
+            <li>Legacy Modernization &amp; S/4HANA Conversions</li>
+            <li>Integration &amp; API-first fabric construction</li>
+            <li>24×7 Application Managed Services (L1–L4)</li>
+          </ul>
+        </div>
+        <div class="card card-accent-purple">
+          <div class="tag" style="margin-bottom:12px;border-color:rgba(129,140,248,0.3);background:rgba(129,140,248,0.1);color:var(--purple);">Practice 02</div>
+          <h3 class="sub-h" style="margin-bottom:10px;">AI &amp; Intelligence Layer</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">AI engineered as its own core practice. We build data platforms, reasoning schemas, and agentic networks that make enterprises respond in real time.</p>
+          <ul class="bullet-list">
+            <li>Modern Data Foundations &amp; Lakehouses</li>
+            <li>Agentic AI Systems &amp; Multi-Agent Orchestration</li>
+            <li>Decision Intelligence &amp; Production ML Models</li>
+            <li>AI-Powered CX &amp; Conversational Engagement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 05 — ERP / SAP SERVICE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="5">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Service 01</div>
+      <h2 class="section-h" style="margin-bottom:8px;">ERP Modernisation &amp; SAP</h2>
+      <p class="desc" style="margin-bottom:28px;">Migrating enterprise operations from legacy environments to modern, clean-core SAP S/4HANA instances with zero operational downtime.</p>
+      <div class="grid-3">
+        <div class="card card-sm">
+          <div class="icon-chip ic-blue">📋</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">Delivery Methodology</h3>
+          <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;">SAP Activate blueprints with a clean-core philosophy — all custom extensions wrapped inside SAP BTP applications, never inside the ERP core.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-purple">🗺️</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">3-Phase Execution</h3>
+          <ul class="bullet-list" style="font-size:0.78rem;">
+            <li><strong style="color:var(--text);">Phase 1:</strong> Readiness Audit &amp; Custom Code Analysis</li>
+            <li><strong style="color:var(--text);">Phase 2:</strong> Clean Core Re-platforming on BTP</li>
+            <li><strong style="color:var(--text);">Phase 3:</strong> Dry-Run Cutovers &amp; Load Validation</li>
+          </ul>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-cyan">🔧</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">Technology Blueprint</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+            <span class="tech-badge a">SAP S/4HANA Cloud</span>
+            <span class="tech-badge a">SAP BTP</span>
+            <span class="tech-badge">SAP Signavio</span>
+            <span class="tech-badge">ABAP Cloud</span>
+            <span class="tech-badge">Integration Suite</span>
+            <span class="tech-badge">Build Apps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 06 — AI & AUTOMATION SERVICE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="6">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Service 02</div>
+      <h2 class="section-h" style="margin-bottom:8px;">AI &amp; Intelligent Automation</h2>
+      <p class="desc" style="margin-bottom:28px;">Embedding reasoning models, Retrieval-Augmented Generation (RAG) structures, and custom agent networks inside core business paths.</p>
+      <div class="grid-3">
+        <div class="card card-sm card-accent-purple">
+          <div class="icon-chip ic-purple">🤖</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">Agentic Network Engineering</h3>
+          <p style="font-size:0.78rem;color:var(--muted);line-height:1.6;">Autonomous agent grids for high-volume database matching, transaction auditing, and customer support triage with strict rule boundaries and human escalation paths.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-blue">📡</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">3-Phase Execution</h3>
+          <ul class="bullet-list" style="font-size:0.78rem;">
+            <li><strong style="color:var(--text);">Phase 1:</strong> Feasibility &amp; Prompts Audit</li>
+            <li><strong style="color:var(--text);">Phase 2:</strong> Vector RAG Pipeline Construction</li>
+            <li><strong style="color:var(--text);">Phase 3:</strong> API Integration into ERP Systems</li>
+          </ul>
+        </div>
+        <div class="card card-sm card-accent-cyan">
+          <div class="icon-chip ic-cyan">⚡</div>
+          <h3 class="sub-h" style="font-size:0.95rem;margin-bottom:8px;">Technology Blueprint</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+            <span class="tech-badge a">OpenAI GPT-4</span>
+            <span class="tech-badge a">LlamaIndex</span>
+            <span class="tech-badge">LangChain</span>
+            <span class="tech-badge">Pinecone</span>
+            <span class="tech-badge">Python FastAPI</span>
+            <span class="tech-badge">Custom Agents</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 07 — ADDITIONAL SERVICES -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="7">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Services 03 – 06</div>
+      <h2 class="section-h" style="margin-bottom:28px;">Full-Spectrum Delivery Portfolio</h2>
+      <div class="grid-4">
+        <div class="card card-sm">
+          <div class="icon-chip ic-green">🛒</div>
+          <div style="font-size:0.65rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Service 03</div>
+          <h3 class="sub-h" style="font-size:0.88rem;margin-bottom:8px;">Digital Commerce &amp; Retail Tech</h3>
+          <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">Re-engineering cart engines, real-time inventory, and multi-channel checkout with SAP CAR integration and headless architecture.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-blue">☁️</div>
+          <div style="font-size:0.65rem;color:var(--blue2);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Service 04</div>
+          <h3 class="sub-h" style="font-size:0.88rem;margin-bottom:8px;">Cloud &amp; Infrastructure</h3>
+          <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">Hybrid networks, IaC-declared environments, VPC segmentation, Kubernetes orchestration, and automated SRE monitoring.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-purple">📊</div>
+          <div style="font-size:0.65rem;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Service 05</div>
+          <h3 class="sub-h" style="font-size:0.88rem;margin-bottom:8px;">Data &amp; Analytics Enablement</h3>
+          <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">Snowflake lakehouses, Databricks, dbt pipelines, Apache Airflow scheduling, and SAP Analytics Cloud (SAC) BI dashboards.</p>
+        </div>
+        <div class="card card-sm">
+          <div class="icon-chip ic-cyan">🗂️</div>
+          <div style="font-size:0.65rem;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Service 06</div>
+          <h3 class="sub-h" style="font-size:0.88rem;margin-bottom:8px;">Transformation PMO</h3>
+          <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">Risk-mitigated governance — change impact audits, hourly cutover schedules, SOP manuals, and Jira / Confluence delivery management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 08 — METHODOLOGY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="8">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Our Methodology</div>
+      <h2 class="section-h" style="margin-bottom:8px;">The 5-Step Transformation Path</h2>
+      <p class="desc" style="margin-bottom:32px;">Drawing from proven enterprise delivery paths, we guide businesses through a risk-managed blueprinting and deployment roadmap.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-circle">1</div>
+          <span class="timeline-label">Assess</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-circle">2</div>
+          <span class="timeline-label">Blueprint</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-circle">3</div>
+          <span class="timeline-label">Integrate</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-circle">4</div>
+          <span class="timeline-label">Infuse AI</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-circle">5</div>
+          <span class="timeline-label">Optimize</span>
+        </div>
+      </div>
+      <div class="grid-3" style="gap:16px;">
+        <div class="card card-sm">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--blue2);margin-bottom:8px;">STEP 01 / DIAGNOSTICS</div>
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">Capability &amp; Data Audit</div>
+          <p style="font-size:0.76rem;color:var(--muted);">Full infrastructure dependency mapping, security evaluations, and cost baseline audits.</p>
+        </div>
+        <div class="card card-sm">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--purple);margin-bottom:8px;">STEP 02–03 / ENGINEERING</div>
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">Blueprint &amp; Core Integration</div>
+          <p style="font-size:0.76rem;color:var(--muted);">Architecture plans, API matrices, cloud migration, and data pipeline construction.</p>
+        </div>
+        <div class="card card-sm">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--cyan);margin-bottom:8px;">STEP 04–05 / INTELLIGENCE</div>
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:6px;">AI Infusion &amp; Optimization</div>
+          <p style="font-size:0.76rem;color:var(--muted);">Agentic model deployment, real-time telemetry monitoring, and 24×7 SRE management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 09 — ARCHITECTURE STACK -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="9">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Structural Architecture</div>
+      <h2 class="section-h" style="margin-bottom:8px;">ERP runs the business. AI makes it learn.</h2>
+      <p class="desc" style="margin-bottom:28px;">The integration &amp; data fabric acts as the primary link where operational records meet intelligence patterns.</p>
+      <div class="grid-2">
+        <div>
+          <div class="stack-layer" style="border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.05);">
+            <span class="layer-name" style="color:var(--cyan);">① Channels &amp; Experience</span>
+            <div class="layer-tags"><span class="layer-tag">Web</span><span class="layer-tag">Mobile</span><span class="layer-tag">Stores</span></div>
+          </div>
+          <div class="stack-layer" style="border-color:rgba(129,140,248,0.3);background:rgba(129,140,248,0.05);">
+            <span class="layer-name" style="color:var(--purple);">② AI &amp; Intelligence</span>
+            <div class="layer-tags"><span class="layer-tag">Agents</span><span class="layer-tag">Decisioning</span><span class="layer-tag">MLOps</span></div>
+          </div>
+          <div class="stack-layer" style="border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.05);">
+            <span class="layer-name" style="color:var(--blue2);">③ Integration &amp; Data Fabric</span>
+            <div class="layer-tags"><span class="layer-tag">APIs</span><span class="layer-tag">Events</span><span class="layer-tag">Lakehouse</span></div>
+          </div>
+          <div class="stack-layer" style="border-color:rgba(52,211,153,0.3);background:rgba(52,211,153,0.05);">
+            <span class="layer-name" style="color:var(--green);">④ ERP &amp; Core Systems</span>
+            <div class="layer-tags"><span class="layer-tag">Finance</span><span class="layer-tag">Supply Chain</span><span class="layer-tag">Commerce</span></div>
+          </div>
+          <div class="stack-layer">
+            <span class="layer-name">⑤ Foundations &amp; Security</span>
+            <div class="layer-tags"><span class="layer-tag">Cloud</span><span class="layer-tag">Identity</span><span class="layer-tag">SRE</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
+          <div class="card card-sm card-accent-purple">
+            <div style="font-size:0.7rem;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">AI &amp; Intelligence Layer</div>
+            <ul class="bullet-list">
+              <li>Multi-agent task orchestration loops</li>
+              <li>MLOps tracking and validation models</li>
+              <li>Contextual semantic embedding paths</li>
+            </ul>
+          </div>
+          <div class="card card-sm card-accent-green">
+            <div style="font-size:0.7rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">ERP &amp; Core Systems</div>
+            <ul class="bullet-list">
+              <li>SAP S/4HANA core financial ledgers</li>
+              <li>Inventory and supplier logistics modules</li>
+              <li>Composable product catalog data stores</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 10 — TECHNOLOGY LANDSCAPE -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="10">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Technology Integrations</div>
+      <h2 class="section-h" style="margin-bottom:8px;">Platforms We Master</h2>
+      <p class="desc" style="margin-bottom:28px;">We develop system connections across enterprise operational layers, database cores, and applied model scripts.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div class="card card-sm card-accent-blue">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">🔷 SAP Core</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tech-badge a">SAP S/4HANA</span>
+            <span class="tech-badge a">SAP BTP</span>
+            <span class="tech-badge">SAP Retail / CAR</span>
+            <span class="tech-badge">SuccessFactors</span>
+            <span class="tech-badge">SAP Analytics Cloud</span>
+            <span class="tech-badge">SAP OMS / WMS</span>
+            <span class="tech-badge">SAP Fiori / UI5</span>
+          </div>
+        </div>
+        <div class="card card-sm">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">☁️ Cloud &amp; Integration</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tech-badge a">Microsoft Azure</span>
+            <span class="tech-badge">AWS Infrastructure</span>
+            <span class="tech-badge">Salesforce Commerce</span>
+            <span class="tech-badge">MuleSoft ESB</span>
+            <span class="tech-badge">Stripe Gateway</span>
+            <span class="tech-badge">ONDC Protocols</span>
+            <span class="tech-badge">Shopify API</span>
+          </div>
+        </div>
+        <div class="card card-sm card-accent-purple">
+          <div style="font-size:0.7rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">🤖 AI &amp; Data</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tech-badge a">OpenAI GPT-4</span>
+            <span class="tech-badge">Anthropic Claude</span>
+            <span class="tech-badge">Google Gemini</span>
+            <span class="tech-badge">Python FastAPI</span>
+            <span class="tech-badge">Snowflake Lakehouse</span>
+            <span class="tech-badge">PostgreSQL</span>
+            <span class="tech-badge">Redis Caching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 11 — CASE STUDIES -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="11">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Case Studies</div>
+      <h2 class="section-h" style="margin-bottom:8px;">Enterprises Our Team Has Moved</h2>
+      <p class="desc" style="margin-bottom:24px;">Senior practitioners executing global migrations. A selection of programs led and implemented by our team.</p>
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="case-card">
+          <span class="case-sector">Specialty Retail</span>
+          <div class="case-title">Omnichannel Re-Platforming</div>
+          <p class="case-desc">Re-engineered inventory tracking systems, consolidating 36 retail branches and D2C commerce with a central operational core database and AI scheduling logic.</p>
+          <div class="outcome"><span class="outcome-tick">✓</span> Unified stock tracking &amp; automated replenishment rules</div>
+        </div>
+        <div class="case-card">
+          <span class="case-sector">Heavy Industry</span>
+          <div class="case-title">High-Volume Data Integration</div>
+          <p class="case-desc">Designed structured API routes and event streams between heavy fabrication equipment metrics, supply hubs, and finance ledgers. Clients: Bridgestone · ArcelorMittal.</p>
+          <div class="outcome"><span class="outcome-tick">✓</span> Reduced transactional latency across regional hubs</div>
+        </div>
+        <div class="case-card">
+          <span class="case-sector">Consumer Goods</span>
+          <div class="case-title">Multi-National ERP Core Rollout</div>
+          <p class="case-desc">Structured legal, tax compliance, and localization rules for unified enterprise core templates — 17-country rollout program with shared reporting policies.</p>
+          <div class="outcome"><span class="outcome-tick">✓</span> Structured tax governance with standard deployment plans</div>
+        </div>
+      </div>
+      <!-- Client Chips -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <span class="client-chip">Reliance</span>
+        <span class="client-chip">Bridgestone</span>
+        <span class="client-chip">ArcelorMittal</span>
+        <span class="client-chip">Monsanto</span>
+        <span class="client-chip">BookMyShow</span>
+        <span class="client-chip">Burger King</span>
+        <span class="client-chip">GUESS</span>
+        <span class="client-chip">Samsonite</span>
+        <span class="client-chip">Globus Stores</span>
+        <span class="client-chip">Abros</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 12 — INDUSTRIES -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="12">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">Industries We Serve</div>
+      <h2 class="section-h" style="margin-bottom:8px;">Domain experience in depth</h2>
+      <p class="desc" style="margin-bottom:28px;">We adapt our transformation matrices to the unique compliance rules, supply patterns, and sales pipelines of your sector.</p>
+      <div class="grid-4" style="gap:16px;">
+        <div class="ind-card">
+          <span class="ind-num">01</span>
+          <div class="ind-name">Retail &amp; Lifestyle</div>
+          <p class="ind-desc">Unified inventory layers, point-of-sale integrations, and automated logistics scheduling.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">02</span>
+          <div class="ind-name">Consumer &amp; D2C</div>
+          <p class="ind-desc">Composable web checkouts, unified customer database profiles, and dispatch logic.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">03</span>
+          <div class="ind-name">Manufacturing</div>
+          <p class="ind-desc">Plant-level integration architectures, production scheduling, and supply chain visibility.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">04</span>
+          <div class="ind-name">Financial Services</div>
+          <p class="ind-desc">Regulatory compliance layers, automated reconciliation pipelines, and audit trails.</p>
+        </div>
+        <div class="ind-card" style="grid-column:span 1;">
+          <span class="ind-num">05</span>
+          <div class="ind-name">Food &amp; Beverage</div>
+          <p class="ind-desc">Franchise management, POS connectivity, and real-time perishable inventory control.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">06</span>
+          <div class="ind-name">Agribusiness</div>
+          <p class="ind-desc">Multi-country seed distribution, multi-currency compliance, and procurement automation.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">07</span>
+          <div class="ind-name">Entertainment</div>
+          <p class="ind-desc">High-volume ticketing systems, real-time seat allocations, and payment gateways.</p>
+        </div>
+        <div class="ind-card">
+          <span class="ind-num">08</span>
+          <div class="ind-name">Healthcare</div>
+          <p class="ind-desc">Regulatory-compliant data pipelines, patient data governance, and claims automation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 13 — CORE PRINCIPLES -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="13">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner">
+      <div class="tag">What We Believe</div>
+      <h2 class="section-h" style="margin-bottom:8px;">Core Operating Principles</h2>
+      <p class="desc" style="margin-bottom:28px;">Our values define how we design code, coordinate migrations, and guide long-term enterprise capability.</p>
+      <div class="grid-2" style="gap:0;">
+        <div style="border-right:1px solid var(--border);padding-right:36px;">
+          <div class="belief">
+            <div class="belief-num">01 — Continuous Transformation</div>
+            <div class="belief-title">Transformation is continuous, not punctual.</div>
+            <p class="belief-text">Every architecture we develop assumes market regulations, transaction loads, and internal workflows will change. We design modules to adapt dynamically, avoiding hardcoded dependencies.</p>
+          </div>
+          <div class="belief">
+            <div class="belief-num">02 — Inclusive AI</div>
+            <div class="belief-title">AI is inclusive, not extractive.</div>
+            <p class="belief-text">The most successful implementations assist human experts rather than replacing them. We structure agentic tasks to handle repetitive approvals, routing edge cases to managers.</p>
+          </div>
+        </div>
+        <div style="padding-left:36px;">
+          <div class="belief">
+            <div class="belief-num">03 — Composable Architecture</div>
+            <div class="belief-title">The future of enterprise software is composable.</div>
+            <p class="belief-text">We build with standard API connectors and messaging fabrics. A composable design ensures technology partners can be swapped without requiring complete database rewrites.</p>
+          </div>
+          <div class="belief">
+            <div class="belief-num">04 — Compounding Value</div>
+            <div class="belief-title">Value should compound long-term.</div>
+            <p class="belief-text">A true partner leaves behind documented schemas, automated build scripts, and trained engineering teams. Your digital capabilities grow long after our engagement ends.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 14 — KPIs & WHY REVEZA -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="14">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner" style="text-align:center;">
+      <div class="tag">Why Reveza</div>
+      <h2 class="section-h" style="margin-bottom:8px;text-align:center;">Senior execution. Modern thinking.</h2>
+      <p class="desc" style="margin:0 auto 40px;" >We combine SAP practitioner depth with AI-native architecture design — delivering outcomes, not just implementations.</p>
+      <!-- KPIs -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px;">
+        <div class="card kpi-box">
+          <div class="kpi-num gradient-text">17+</div>
+          <div class="kpi-label">Countries Deployed</div>
+        </div>
+        <div class="card kpi-box">
+          <div class="kpi-num gradient-text">10+</div>
+          <div class="kpi-label">Enterprise Clients</div>
+        </div>
+        <div class="card kpi-box">
+          <div class="kpi-num gradient-text">6</div>
+          <div class="kpi-label">Service Lines</div>
+        </div>
+        <div class="card kpi-box">
+          <div class="kpi-num gradient-text">24×7</div>
+          <div class="kpi-label">Managed Services</div>
+        </div>
+      </div>
+      <!-- Differentiators -->
+      <div class="grid-3" style="text-align:left;">
+        <div class="card card-sm card-accent-blue">
+          <div class="icon-chip ic-blue" style="width:36px;height:36px;font-size:1rem;">🎯</div>
+          <h3 class="sub-h" style="font-size:0.9rem;margin-bottom:6px;">One Accountable Squad</h3>
+          <p style="font-size:0.75rem;color:var(--muted);">No hand-offs between strategy and delivery. A single engineering squad owns the full outcome from audit to go-live.</p>
+        </div>
+        <div class="card card-sm card-accent-purple">
+          <div class="icon-chip ic-purple" style="width:36px;height:36px;font-size:1rem;">🔬</div>
+          <h3 class="sub-h" style="font-size:0.9rem;margin-bottom:6px;">AI as Core Design</h3>
+          <p style="font-size:0.75rem;color:var(--muted);">Intelligence is embedded from system architecture Day 1, not bolted on post-deployment as a feature layer.</p>
+        </div>
+        <div class="card card-sm card-accent-cyan">
+          <div class="icon-chip ic-cyan" style="width:36px;height:36px;font-size:1rem;">📈</div>
+          <h3 class="sub-h" style="font-size:0.9rem;margin-bottom:6px;">Zero Disruption Delivery</h3>
+          <p style="font-size:0.75rem;color:var(--muted);">Structured dry-run cutovers and rollback mitigation plans ensure your business never stops during migration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SLIDE 15 — CLOSING & CONTACT -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="slide" data-slide="15">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="slide-inner" style="text-align:center;">
+      <div class="tag">Let's Build</div>
+      <h1 class="hero" style="margin-bottom:16px;">Ready to modernize your<br><span class="gradient-text">enterprise core?</span></h1>
+      <p class="desc" style="margin:0 auto 16px;">We partner with forward-thinking enterprises to build systems that learn, adapt, and compound value over time.</p>
+      <div class="cover-line"></div>
+      <div class="quote-box" style="max-width:680px;margin:0 auto 32px;">
+        "AI isn't a layer we bolt on after the fact; it's a core design principle from the first system conversation."
+      </div>
+      <div class="contact-row" style="justify-content:center;max-width:800px;margin:0 auto;">
+        <div class="contact-item" style="max-width:220px;">
+          <span class="ci-label">Website</span>
+          <span class="ci-val">reveza.tech</span>
+        </div>
+        <div class="contact-item" style="max-width:220px;">
+          <span class="ci-label">Engagement</span>
+          <span class="ci-val">contact.html</span>
+        </div>
+        <div class="contact-item" style="max-width:220px;">
+          <span class="ci-label">Partnership</span>
+          <span class="ci-val">SAP Partner Ecosystem</span>
+        </div>
+      </div>
+      <div style="margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <span class="cover-badge">ERP Modernisation</span>
+        <span class="cover-badge">Applied AI &amp; Agents</span>
+        <span class="cover-badge">Digital Commerce</span>
+        <span class="cover-badge">Cloud &amp; Data</span>
+        <span class="cover-badge">Transformation PMO</span>
+      </div>
+      <p style="margin-top:28px;font-size:0.72rem;color:var(--muted);">© 2026 Reveza Technologies. All rights reserved. · Engineered with intelligence.</p>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION BAR -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="slide-counter" id="counter">1 / 15</span>
+  <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">→</button>
+</div>
+
+<style>
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const slideNumEl = document.getElementById('slide-num');
+  const TOTAL = slides.length;
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current].classList.remove('exit'), 500);
+
+    current = (n + TOTAL) % TOTAL;
+    slides[current].classList.add('active');
+
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    counter.textContent = `${current + 1} / ${TOTAL}`;
+    slideNumEl.textContent = `${current + 1} / ${TOTAL}`;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>

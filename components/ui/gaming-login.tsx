@@ -92,11 +92,12 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, onGoogleLogin }) => {
                 }
                 setErrorMessage(error.message || 'Invalid email or password.');
                 setIsSubmitting(false);
-            } else {
-                setIsSuccess(true);
-                await new Promise(resolve => setTimeout(resolve, 400));
-                onSubmit(email, password, remember);
+                return;
             }
+
+            setIsSuccess(true);
+            await new Promise(resolve => setTimeout(resolve, 400));
+            onSubmit(email, password, remember);
         } catch (err) {
             // If connection fails entirely, fall back to mock admin
             if (email.toLowerCase() === 'admin@reveza.com' && password === 'password') {
@@ -113,17 +114,43 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, onGoogleLogin }) => {
     const handleGoogleClick = async () => {
         setIsOAuthSubmitting(true);
         setOAuthService('Google');
+        setErrorMessage('');
+
         try {
-            const { error } = await supabase.auth.signInWithOAuth({
+            const { data, error } = await supabase.auth.signInWithOAuth({
                 provider: 'google',
                 options: {
-                    redirectTo: window.location.origin + window.location.pathname,
+                    redirectTo: window.location.origin,
                 },
             });
-            if (error) throw error;
-            // If no error, Supabase will redirect to Google — user leaves the page
+
+            if (error) {
+                const message = error.message || 'Google sign-in failed.';
+                setErrorMessage(message);
+                console.warn('Supabase Google OAuth error:', error);
+                if (onGoogleLogin) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    onGoogleLogin();
+                }
+                return;
+            }
+
+            if (data?.url) {
+                window.location.assign(data.url);
+                return;
+            }
+
+            const message = 'Google OAuth redirect URL was not returned.';
+            setErrorMessage(message);
+            console.warn(message, data);
+            if (onGoogleLogin) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                onGoogleLogin();
+            }
         } catch (err) {
-            // Fall back to simulation on local/dev error
+            const message = err instanceof Error ? err.message : String(err);
+            setErrorMessage(message || 'Google sign-in failed.');
+            console.warn('Google OAuth failed:', err);
             await new Promise(resolve => setTimeout(resolve, 1000));
             onGoogleLogin?.();
         } finally {

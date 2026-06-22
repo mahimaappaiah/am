@@ -24,6 +24,8 @@ export default defineConfig({
         industries: path.resolve(__dirname, 'industries.html'),
         thesis: path.resolve(__dirname, 'thesis.html'),
         login: path.resolve(__dirname, 'login.html'),
+        'service-details': path.resolve(__dirname, 'service-details.html'),
+        'reveza-presentation': path.resolve(__dirname, 'reveza-presentation.html'),
       },
     },
   },

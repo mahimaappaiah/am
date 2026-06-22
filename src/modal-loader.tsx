@@ -85,7 +85,7 @@ const App: React.FC = () => {
           setIsAuthenticated(true);
         }
       } catch (err) {
-        // Supabase not configured — ignore
+        console.warn('Supabase session check failed:', err);
       } finally {
         setIsCheckingAuth(false);
       }
@@ -93,28 +93,41 @@ const App: React.FC = () => {
     checkSession();
 
     // Listen for auth state changes (e.g., OAuth redirect completing)
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session) {
-        localStorage.setItem('reveza_authenticated', 'true');
-        setIsAuthenticated(true);
-        // Release scroll & background
-        document.body.style.overflow = '';
-        document.body.style.backgroundColor = '';
-        document.documentElement.style.backgroundColor = '';
-      } else if (event === 'SIGNED_OUT') {
-        localStorage.setItem('reveza_authenticated', 'false');
-        setIsAuthenticated(false);
-      }
-    });
+    let authSubscription: { unsubscribe?: () => void } | null = null;
+    try {
+      const result = supabase.auth.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_IN' && session) {
+          localStorage.setItem('reveza_authenticated', 'true');
+          setIsAuthenticated(true);
+        } else if (event === 'SIGNED_OUT') {
+          localStorage.setItem('reveza_authenticated', 'false');
+          setIsAuthenticated(false);
+        }
+      });
+      authSubscription = result.data?.subscription || null;
+    } catch (err) {
+      console.warn('Supabase auth state subscription failed:', err);
+    }
 
     return () => {
-      subscription.unsubscribe();
+      authSubscription?.unsubscribe?.();
     };
   }, []);
+
+  // Enforce scroll block only when the sign-in modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.setProperty('overflow', 'hidden', 'important');
+    } else {
+      document.body.style.overflow = '';
+    }
+  }, [isModalOpen]);
 
   useEffect(() => {
     // Sync navbar link text depending on authentication state
     const triggers = document.querySelectorAll('.trigger-signin');
+    if (!triggers || triggers.length === 0) return;
+
     triggers.forEach(trigger => {
       const el = trigger as HTMLElement;
       if (isAuthenticated) {
@@ -155,13 +168,22 @@ const App: React.FC = () => {
     localStorage.setItem('reveza_authenticated', 'true');
     setIsAuthenticated(true);
     setIsModalOpen(false);
-    // Release scroll block
-    document.body.style.overflow = '';
-    document.body.style.backgroundColor = '';
-    document.documentElement.style.backgroundColor = '';
   };
 
-  // Render the SigninModal on-demand
+  // Sync container display state to prevent mouse-event blocking when modal is closed
+  useEffect(() => {
+    const container = document.getElementById('signin-modal-container');
+    if (!container) return;
+    
+    if (isModalOpen) {
+      container.style.display = 'block';
+      container.style.backgroundColor = 'transparent';
+      container.style.background = 'transparent';
+    } else {
+      container.style.display = 'none';
+    }
+  }, [isModalOpen]);
+
   return (
     <SigninModal 
       isOpen={isModalOpen} 
@@ -179,8 +201,28 @@ if (!container) {
   document.body.appendChild(container);
 }
 
-ReactDOM.createRoot(container).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// Apply baseline fixed styles to container to prevent any bleed-through or white bars
+container.style.position = 'fixed';
+container.style.top = '0';
+container.style.left = '0';
+container.style.right = '0';
+container.style.bottom = '0';
+container.style.width = '100%';
+container.style.height = '100%';
+container.style.margin = '0';
+container.style.padding = '0';
+container.style.overflow = 'hidden';
+container.style.zIndex = '999999';
+
+// Check if a root is already created on the container to prevent double createRoot calls (e.g. during HMR)
+let root = (window as any).__reveza_react_root;
+if (!root) {
+  root = ReactDOM.createRoot(container);
+  (window as any).__reveza_react_root = root;
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+

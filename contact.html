@@ -7,8 +7,10 @@
   <meta name="description" content="Reveza Technologies modernizes core ERP and business systems, weaving in the AI, data, and engagement layers that make them learn, adapt, and respond in real time.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Prevent white flash behind auth overlay */
-    html, body { background-color: #020617 !important; }
+    html, body {
+      background-color: #020617 !important;
+      background: #020617 !important;
+    }
   </style>
 </head>
 <body>
@@ -78,10 +80,6 @@
     <li class="nav-item">
       <a href="contact.html" class="nav-link active">Contact</a>
     </li>
-    <li class="nav-actions">
-      <a href="#" class="nav-link trigger-signin" style="cursor: pointer;">Sign In</a>
-      <a href="contact.html" class="nav-cta">Start a project →</a>
-    </li>
   </ul>
 
   <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">
@@ -100,7 +98,7 @@
         <div>
           <div class="section-tag">Get In Touch</div>
           <h2 class="section-title">Have a transformation in mind? Tell us.</h2>
-          <p style="margin-top: 16px; font-size: 1.05rem; line-height: 1.7;">Let us know your current technology stack and operational challenges. A senior partner will review and reply within one business day.</p>
+          <p class="section-desc" style="margin-top: 16px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 0;">Let us know your current technology stack and operational challenges. A senior partner will review and reply within one business day.</p>
         </div>
         
         <div class="contact-channels">
@@ -195,6 +193,5 @@
 </footer>
 
 <script type="module" src="script.js"></script>
-<script type="module" src="/src/modal-loader.tsx"></script>
 </body>
 </html>

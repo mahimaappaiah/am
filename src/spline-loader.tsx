@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+// Loaded dynamically with TSX source files
 import { SplineSceneBasic } from '../components/ui/spline-scene-basic';
 import '../index.css';
 
