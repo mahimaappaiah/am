@@ -2415,3 +2415,70 @@ footer {
   min-height: calc(100vh - 72px - 220px); /* Fill viewport minus nav and footer height */
 }
 
+/* ─── DARK THEME CONTRAST OVERRIDES ─── */
+/* For sections/content sitting directly on the dark #020617 background */
+.section-title {
+  color: #ffffff !important;
+}
+.section-desc {
+  color: #94a3b8 !important;
+}
+.section-tag {
+  color: #818cf8 !important;
+}
+.section-tag::before {
+  background: #818cf8 !important;
+}
+
+/* Revert back for sections with light backgrounds */
+.journey-section .section-title,
+.tech-section .section-title,
+footer .section-title {
+  color: var(--text-primary) !important;
+}
+.journey-section .section-desc,
+.tech-section .section-desc,
+footer .section-desc {
+  color: var(--text-secondary) !important;
+}
+.journey-section .section-tag,
+.tech-section .section-tag,
+footer .section-tag {
+  color: var(--color-primary) !important;
+}
+.journey-section .section-tag::before,
+.tech-section .section-tag::before,
+footer .section-tag::before {
+  background: var(--color-primary) !important;
+}
+
+/* Specific subpage content elements directly on dark background */
+.thesis-body p {
+  color: #cbd5e1 !important;
+}
+.thesis-body p strong {
+  color: #ffffff !important;
+}
+.thesis-highlight-box {
+  color: #ffffff !important;
+  border-left-color: var(--color-primary) !important;
+}
+
+.contact-location {
+  color: #cbd5e1 !important;
+}
+.contact-entry-details a {
+  color: #ffffff !important;
+}
+.contact-entry-details a:hover {
+  color: var(--color-primary) !important;
+}
+.contact-entry-label {
+  color: #94a3b8 !important;
+}
+
+.stack-caption {
+  color: #94a3b8 !important;
+}
+
+
